@@ -1,25 +1,16 @@
-import requests
-from send_email import send_email
+# This is a sample Python script.
 
-api_key = "3c1bacfc545f4c83b0003e0172dcd86e"
-url = ("https://newsapi.org/v2/everything?q=tesla&"
-       "from=2026-03-28&sortBy=publishedAt&apiKey="
-       "3c1bacfc545f4c83b0003e0172dcd86e")
+# Press Shift+F10 to execute it or replace it with your code.
+# Press Double Shift to search everywhere for classes, files, tool windows, actions, and settings.
 
-# Make request
-request = requests.get(url)
 
-# Get a dictionary with data
-content = request.json()
+def print_hi(name):
+    # Use a breakpoint in the code line below to debug your script.
+    print(f'Hi, {name}')  # Press Ctrl+F8 to toggle the breakpoint.
 
-# Access the article titles and description
-body = ""
-for article in content["articles"]:
-       title = article.get("title")
-       description = article.get("description")
 
-       if title and description:
-              body += title + "\n" + description + 2*"\n"
+# Press the green button in the gutter to run the script.
+if __name__ == '__main__':
+    print_hi('PyCharm')
 
-body = body.encode("utf-8")
-send_email(message=body)
+# See PyCharm help at https://www.jetbrains.com/help/pycharm/
